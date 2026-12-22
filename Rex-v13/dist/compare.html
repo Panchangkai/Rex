@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>映屿 · 竖屏对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242330;font:14px system-ui;background:linear-gradient(120deg,#ecedf5,#faf8fb);display:flex;align-items:center;justify-content:center;min-height:100dvh;gap:clamp(18px,3vw,62px)}nav{width:146px;display:grid;gap:5px}h1{font-size:22px;margin:0 0 15px 10px}button{font:inherit;color:inherit;border:none;background:none;cursor:pointer;text-align:left;padding:10px 13px;border-radius:13px}button:hover{background:#ffffff87}.on{background:white;box-shadow:0 4px 16px #30304b0c;color:#5745cd;font-weight:650}#compare{margin-top:18px;border:1px solid #29204720;text-align:center}section{display:flex;gap:24px}figure{margin:0}figcaption{text-align:center;font-size:13px;margin-bottom:11px;color:#625d73}article{position:relative;border-radius:calc(var(--w)*.068);overflow:hidden;box-shadow:0 14px 44px #2920461a,0 0 0 1px #0001;width:var(--w);height:var(--h);background:white}iframe,img{display:block;width:430px;height:935.86px;transform:scale(var(--s));transform-origin:top left;border:0}img{width:100%;height:100%;transform:none}.off{display:none}
+@media(max-width:720px){nav,figcaption,#ref{display:none}article{border-radius:0}body{background:#eeeaf4}}
+</style><nav><h1>映屿 · 竖版</h1><div id="links" style="display:grid;gap:3px"></div><button id="compare">隐藏原图</button></nav><section><figure><figcaption>交互原型 · 可点击滑动</figcaption><article><iframe src="portrait.html" title="映屿竖版"></iframe></article></figure><figure id="ref"><figcaption>Rex · 原始截图</figcaption><article><img src="ref6.webp" alt="原始页面"></article></figure></section>
+<script>
+const f=document.querySelector('iframe'),ref=document.querySelector('#ref'),toggle=document.querySelector('#compare'),items=['空枪详情','电影','继续观看','电视剧','资源库','设置','我的 · 周历','我的 · 趋势','我的 · 票根','发现'],order=[9,6,8,7,4,5,1,3,2,0]
+let current=6,show=innerWidth>975
+function resize(){let small=innerWidth<=720,pair=show&&current!=9&&!small,w=small?Math.min(innerWidth,innerHeight*941/2048):Math.min((innerWidth-236)/(pair?2:1),(innerHeight-71)*941/2048,520)
+for(let [k,v] of Object.entries({w:w+'px',h:w*2048/941+'px',s:w/430}))document.body.style.setProperty('--'+k,v)
+ref.classList.toggle('off',!pair);toggle.textContent=show?'隐藏原图':'对照原图';toggle.hidden=current==9}
+function focusPage(i,jump=true){current=i;document.querySelectorAll('#links button').forEach(b=>b.classList.toggle('on',b.dataset.i==i));if(i!=9)ref.querySelector('img').src='ref'+i+'.webp';resize();if(jump)f.contentWindow.postMessage({page:i},location.origin)}
+for(let i of order){let b=document.createElement('button');b.dataset.i=i;b.textContent=items[i];b.onclick=()=>focusPage(i);document.querySelector('#links').append(b)}
+toggle.onclick=()=>{show=!show;resize()};onresize=resize;onmessage=e=>{if(e.source===f.contentWindow&&items[e.data.ref])focusPage(e.data.ref,false)};focusPage(6,false)
+</script></html>

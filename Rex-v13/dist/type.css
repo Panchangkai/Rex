@@ -1,0 +1,20 @@
+@font-face{font-family:IsleInter;src:url(Inter.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0020-007E,U+00B7,U+2013-2014}
+@font-face{font-family:IsleSC;src:url(SC-Regular.otf) format('opentype');font-weight:300 550;font-display:swap}
+@font-face{font-family:IsleSC;src:url(SC-Bold.otf) format('opentype');font-weight:551 800;font-display:swap}
+body{font-family:IsleInter,MiSans,"MiSans VF","PingFang SC",IsleSC,"Noto Sans CJK SC",sans-serif;font-synthesis:none;line-height:1.5;font-kerning:normal;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,input,select,textarea{font-family:inherit;font-synthesis:none}
+b,strong,.top,.cap,.poster b,.entry b,.dock button,h2{font-weight:600}
+h1,.settings h1,.server h1{font-weight:700;line-height:1.3}
+.top,.cap,.poster b,.entry b,h2,.dock button{letter-spacing:.012em;line-height:1.4}
+.dock button{gap:2px;font-size:clamp(11px,2.7vw,12px)}
+.digits,.coll strong,.statsPanel .digits,.split b,.dates b{font-variant-numeric:lining-nums;font-weight:620;letter-spacing:-.018em;line-height:1.32}
+.coll strong{font-weight:690;line-height:1.16}.digits small,.split small,.entry small,.poster small,.mut,.details{letter-spacing:.012em}
+.entry small,.poster small,.syn,.details .syn{line-height:1.48}.syn,.details .syn{letter-spacing:.015em}.entry .row,.dates button{line-height:1.35}
+.dates small,.entry small,.poster small,.rank,.chart+.row,.settings .row{font-variant-numeric:tabular-nums}
+.dates small,.poster small{font-weight:420}.trend .row small,.buttons button,.tools .tile,.pref{line-height:1.45}
+.trend h2,.dates b,.buttons .glass,.pref,.cap{white-space:nowrap}
+.settings .tile>.row:first-child{line-height:1.4}.settings .tile .green{vertical-align:middle}
+.settings .tools .tile,.settings .duo .tile,.entry{height:auto;min-height:fit-content}
+.group .statsPanel,.group .trend,.group .split,#daily .box{height:auto}
+#daily .box{min-height:187px}.group .statsPanel{min-height:353px}.group .split{min-height:187px}
+@media(max-width:365px){.digits{font-size:21px}.digits small{font-size:12px}.dates small{font-size:12px}.entry small{font-size:12px}.trend h2{font-size:15px}.settings .tools .tile{font-size:12px}}

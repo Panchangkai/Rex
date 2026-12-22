@@ -1,0 +1,26 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>映屿 · 转场对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101014;color:#fafafa;font:14px system-ui;text-align:center}main{margin:auto;width:min(95vw,max(290px,calc(92vh - 165px)),840px)}header,section,nav{display:flex;justify-content:space-between;align-items:center;gap:10px}header{height:54px}a{color:#cec5ff}article{width:49%;min-width:0}div,video{width:100%;aspect-ratio:43/93.6;overflow:hidden;display:block;border-radius:0;background:black;margin:9px 0}article{container-type:inline-size}iframe{width:430px;height:936px;transform-origin:top left;border:0;pointer-events:none}button,select{background:#323239;color:white;border:none;padding:9px;border-radius:20px;font:inherit}button,select,input{cursor:pointer}input{width:100%;accent-color:#baabff}p{color:#bbb9c4;font-size:12px}output{font-variant-numeric:tabular-nums}
+</style>
+<main><header><a href="lab.html">全部动画</a><b>海报展开</b><a href="queue.html">待看转场 →</a><a href="./">新版 ↗</a></header>
+<section><article>Rex · 原录屏<video muted playsinline preload=auto src="ref-open.mp4"></video></article><article>映屿 · 实时渲染<div><iframe title="映屿动画"></iframe></div></article></section>
+<input aria-label="时间轴" type=range min=0 max=1600 value=0 step=1>
+<nav><button disabled>载入中</button><button>− 1 帧</button><output>0 ms</output><button>+ 1 帧</button><select aria-label="速度"><option value=".25">0.25×</option><option selected value=".5">0.5×</option><option value="1">1×</option></select></nav>
+<p><button onclick="seek(700)">贴边 · 700 ms</button> <button onclick="seek(1167)">保留圆角 · 1167 ms</button> <button onclick="seek(1201)">全屏 · 1201 ms</button></p><p>原录屏的通知已遮挡。</p></main>
+<script>
+const q=s=>document.querySelector(s),v=q('video'),f=q('iframe'),r=q('input'),[play,prev,next]=document.querySelectorAll('button')
+new ResizeObserver(()=>f.style.transform='scale('+f.parentNode.clientWidth/430+')').observe(f.parentNode)
+let draw=()=>{}
+function sync(ms){draw(ms);r.value=ms;q('output').value=Math.round(ms)+' ms'}
+function tick(){sync(v.currentTime*1000);if(!v.paused)requestAnimationFrame(tick)}
+v.onplay=()=>{play.textContent='暂停';tick()}
+v.onpause=()=>play.textContent='播放'
+function seek(ms){v.pause();ms=Math.min(1600,Math.max(0,ms));v.currentTime=ms/1000;sync(ms)}
+r.oninput=()=>seek(+r.value)
+prev.onclick=()=>seek(v.currentTime*1000-1000/30)
+next.onclick=()=>seek(v.currentTime*1000+1000/30)
+q('select').onchange=e=>v.playbackRate=+e.target.value
+play.onclick=()=>v.paused?v.play():v.pause()
+f.onload=async()=>{draw=await f.contentWindow.prepare();sync(0);play.disabled=false;play.textContent='播放';v.loop=true;v.playbackRate=.5;v.play().catch(()=>{})}
+f.src='portrait.html?review'
+</script></html>

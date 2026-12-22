@@ -1,0 +1,46 @@
+body:has(#film[open]) main{visibility:visible}
+#film .stage>.back{position:fixed;z-index:9}
+#film .cover{transform-origin:center top}
+#film .stage{overflow:clip}
+#film .details{position:relative}
+#film .related{text-align:left;padding:24px 0 44px;max-width:620px;margin:auto}
+.related .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.related .poster{color:inherit}
+#film .flying.stub{position:fixed;inset:0 auto auto 50%;width:min(79vw,430px);pointer-events:none;z-index:20;font-size:16px;background:linear-gradient(117deg,#5c4733,#2c251c);filter:drop-shadow(0 15px 20px #0004)}
+#film .flying.stub img{object-fit:cover}
+#sheet.anchor{position:fixed;margin:0;width:min(225px,80vw);padding:9px 14px;border-radius:21px;transform-origin:bottom right;background:#27242bcc;color:white;animation:none;border:1px solid #fff3}
+#sheet.anchor::backdrop{background:transparent;backdrop-filter:none}
+#sheet.anchor .pref{width:100%;justify-content:space-between;height:45px}
+#sheet.anchor .pref svg{width:19px}
+#daily,.banner{overflow:clip}
+#daily{margin:-12px;padding:12px}
+#daily .box{touch-action:pan-y}
+#daily .trend{width:100%;height:97px;overflow:visible}
+#daily .trend path{stroke:#695afa;stroke-width:2;fill:#8671ff38}
+body[data-p="0"] .banner{background:transparent;mask-image:none}
+body[data-p="0"]:not(.dark){background:linear-gradient(175deg,#eff2ff,#eddde9 68%,#f2ecfa) fixed}
+body[data-p="0"] .banner:before{opacity:var(--wash,1);background-color:#281712;mask-image:linear-gradient(black 65%,transparent 99%)}
+body[data-p="0"] .banner{color:var(--ink,#fff)}
+body[data-p="0"] .banner .feature{text-shadow:0 1px 5px #0006}
+body[data-p="0"] footer{transition:scale .26s,opacity .26s;transform-origin:left bottom}
+body.quiet[data-p="0"] footer{scale:.91;opacity:.87}
+body .dock:before{display:none}
+.dock .lens{position:absolute;inset:4px auto 4px 4px;border-radius:44px;width:calc(25% - 2px);transform:translateX(calc(var(--tab)*100%));background:#59536822;box-shadow:inset 0 1px 2px #fffb;pointer-events:none}
+.dark .lens{background:#ffffff25}
+.dock:active .lens{background:#fff6}
+.scene-copy{position:fixed;inset:0;overflow:hidden;z-index:18;pointer-events:none}
+.scene-copy footer{visibility:visible!important}
+#film .buttons .glass button{position:relative}
+#film .buttons .queued:after{content:'−';font:bold 11px/13px sans-serif;position:absolute;left:15%;bottom:15%;color:#272425;background:white;border-radius:50%;width:13px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+body[data-p="0"] .banner:after{opacity:var(--wash,1)}
+body[data-p="0"] .banner .feature{color:inherit}
+body[data-p="0"] .banner .feature[style]{transform:translateX(-50%)}
+#film .stage .related .poster{display:block}
+
+/* The pointer handler owns scale throughout the press and release. */
+:is(.poster,.orb,.buttons button,.stub,.feature,.dock button,.rail button){
+ transition-property:background-color;
+}
+:is(.poster,.orb,.buttons button,.stub,.feature,.dock button,.rail button):active{scale:1}
+.banner .feature{user-select:none;-webkit-user-select:none}

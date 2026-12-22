@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>映屿 · 设备预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#f6f1f6,#e7e6f3 55%,#eaeff8);min-height:100dvh;font:14px system-ui;color:#20202b}header,nav{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}header{padding:12px 4px 8px}nav{border-radius:40px;background:#2420320c;padding:4px}button,select{color:inherit;background:none;border:none;border-radius:30px;padding:9px 14px;font:inherit;cursor:pointer}button[aria-pressed=true],select{background:#fff;box-shadow:0 2px 10px #25213612}main{margin:0 auto;overflow:hidden;box-shadow:0 8px 40px #17152822,0 0 0 3px #22212b;border-radius:16px}iframe{border:none;transform-origin:0 0;background:white;display:block}output{display:block;width:100%;text-align:center;font-size:12px;color:#59576b;margin:2px 0 7px}a{color:#55526b;text-decoration:none;padding:6px}@media(max-width:600px){button,select{font-size:12px;padding:8px 9px}header{gap:4px}}
+</style>
+<header><nav><button id="mi">小米 14</button><button id="pad">REDMI K Pad</button></nav>
+<select aria-label="其他窗口"><option value="">其他窗口</option><option value="small">小屏手机</option><option value="phone">手机竖屏</option><option value="split">分屏</option><option value="tablet">平板竖屏</option><option value="wide">平板横屏</option></select>
+<nav><button id="vertical">竖屏</button><button id="horizontal">横屏</button></nav>
+<select aria-label="模拟显示大小" id="density"><option value="1">默认显示</option><option value="0.9">较大显示</option><option value="1.1">较小显示</option></select>
+<a href="app.html" target="_blank">自适应 ↗</a><output></output></header>
+<main><iframe src="app.html?movies" title="映屿"></iframe></main>
+<script>
+const sizes={mi:[400,890,'1200 × 2670'],pad:[752,1203,'3008 × 1880'],small:[320,675],phone:[390,844],split:[580,820],tablet:[820,1180],wide:[712,1138]}
+const $=s=>document.querySelector(s),f=$('iframe'),other=$('select'),params=new URLSearchParams(location.search)
+let id=Object.hasOwn(sizes,params.get('device'))?params.get('device'):'mi',wide
+function choose(key,orientation){
+ id=key;wide=orientation??['pad','wide'].includes(key)
+ other.value=['mi','pad'].includes(id)?'':id
+ fit()
+}
+function fit(){
+ let [x,y,res]=sizes[id],n=+$('#density').value
+ let [w,h]=(wide?[y,x]:[x,y]).map(v=>Math.round(v*n))
+ for(let key of ['mi','pad','vertical','horizontal'])$('#'+key).setAttribute('aria-pressed',key===id||key===(wide?'horizontal':'vertical'))
+ $('output').textContent=(res?'屏幕 '+res+' px　':'')+'模拟视口 '+w+' × '+h+' CSS px'
+ let k=Math.min((innerWidth-20)/w,Math.max(150,innerHeight-$('header').offsetHeight-20)/h,1.2)
+ Object.assign(f.style,{width:w+'px',height:h+'px',transform:'scale('+k+')'})
+ Object.assign(f.parentElement.style,{width:w*k+'px',height:h*k+'px'})
+}
+for(let key of ['mi','pad'])$('#'+key).onclick=()=>choose(key)
+$('#vertical').onclick=()=>choose(id,false)
+$('#horizontal').onclick=()=>choose(id,true)
+other.onchange=()=>choose(other.value||'mi')
+$('#density').onchange=onresize=fit
+choose(id)
+</script></html>

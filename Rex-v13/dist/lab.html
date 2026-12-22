@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>映屿 · 动画对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101115;color:#f8f8fa;font:14px/1.55 system-ui}main{display:flex;max-width:1180px;margin:auto;gap:32px;padding:18px;justify-content:center}aside{width:290px}h1{font-size:24px;margin:0 0 5px}p,small{color:#b8bbc7}a{color:#cbc4ff;text-decoration:none}button,select{background:#292b34;color:white;border:0;padding:9px 13px;font:inherit;border-radius:15px;cursor:pointer}aside button{display:flex;justify-content:space-between;text-align:left;width:100%;margin:2px 0;background:none;padding:6px 11px}aside button.active{background:#403962}aside button:hover{background:#353445}article{width:min(72vh,760px,66vw);position:sticky;top:15px;align-self:start}section,header,nav{display:flex;align-items:center;justify-content:space-between;gap:6px}section{margin:10px 0}figure{width:49%;margin:0;text-align:center}div,video{display:block;aspect-ratio:430/936;width:100%;overflow:hidden;margin-top:6px;background:black}iframe{width:430px;height:936px;transform-origin:0 0;border:0;pointer-events:none}input{width:100%;accent-color:#af98ff}output{font-variant-numeric:tabular-nums}#pick{display:none}strong{font-size:17px}nav{flex-wrap:wrap}nav button{flex:auto}#hint{margin:8px 0;font-size:13px} @media(max-width:800px){main{flex-direction:column-reverse;padding:10px;gap:12px}article,aside{position:static;width:100%}#pick{display:block;max-width:65vw}nav button,select{padding:7px;font-size:13px}strong{display:none}}
+</style>
+<main><aside><h1>映屿 · 动画对照</h1><small>17 项检查　/　14 项有相关片段　/　3 项待核对</small><p>选择动作，拖动时间轴比较两侧画面。滚动由时间轴模拟。部分片段已遮挡通知。</p><summary></summary><p>另有 <a href="queue.html">待看列表进出 ↗</a> 和 <a href="motion.html">首版海报对照 ↗</a></p></aside>
+<article><header><strong></strong><select id="pick" aria-label="动画项目"></select><a href="./">体验新版 ↗</a></header>
+<section><figure>Rex · 原始录屏<video muted playsinline loop></video></figure><figure>映屿 · 网页渲染<div><iframe title="动画预览"></iframe></div></figure></section>
+<input type="range" min="0" max="1000" step="1" value="0" aria-label="时间轴"><nav><button id="play">播放</button><button id="prev">− 1 帧</button><output>0 ms</output><button id="next">+ 1 帧</button><select id="speed" aria-label="倍速"><option value=".25">0.25×</option><option selected value=".5">0.5×</option><option value="1">1×</option></select></nav><p id="hint"></p><button id="point">定位关键帧</button></article></main>
+<script>
+const items=[
+['press','海报展开',575,'新录屏 45.40 秒。观察海报起点、圆角和片名。'],
+['return','下拉关闭',216,'未见完整手指拖动。这里仅展示收回片段，拖动阈值和取消回弹为估算。',1],
+['return','缩回原位',400,'首段录屏 65.16 秒。比较四角收拢和左上角海报位置。'],
+['scroll','详情页滚动',545,'新录屏 17.42 秒。对比封面淡出与底色变浅。网页下方使用推荐片单，滚动距离为模拟值。'],
+['home','推荐海报横滑',320,'未见完整横向切换。此处展示首页纵向滚动，手动横滑请进入新版「发现」。',1],
+['films','电影列表',332,'新录屏 41 秒。观察列表从右侧滑入及底层的位移。'],
+['series','剧集列表',575,'新录屏 9.95 秒。仅比较进场，后续手动滚动未同步。'],
+['resume','继续观看',430,'新录屏 0.46 秒。观察首页向左退让。'],
+['ticket','收藏爱心',3670,'新录屏 31 秒起，约 3.56 秒时爱心填实。观察按钮局部高光。'],
+['ticket','加入待看票根',1480,'新录屏 31 秒。票根竖向落下、旋转、横向飘出。底部通知已遮挡。'],
+['tabs','导航切换',365,'首段录屏 83.12 秒。从我的切换到资源库。玻璃以模糊、高光和形变近似。'],
+['home','导航滚动响应',520,'新录屏 6.35 秒。观察导航位置与背景透色。'],
+['stats','统计卡片切换',1130,'新录屏 71.58 秒。对比横向滑入和分页，数字为示例。'],
+['stats','图表进场',315,'录屏可见切换时的柱状图。首次加载的单独动画未能确认。'],
+['menu','更多菜单',365,'新录屏 23.85 秒。从省略号附近展开并淡出。'],
+['press','按压回弹',235,'录屏未显示触点，无法确认按压时长与力度。右侧按压为估算。',1],
+['home','背景过渡',725,'新录屏 6.35 秒。对比滚动时从深色到浅色的变化。']]
+const q=s=>document.querySelector(s),v=q('video'),f=q('iframe'),r=q('input'),play=q('#play'),pick=q('#pick')
+new ResizeObserver(()=>f.style.transform='scale('+f.parentNode.clientWidth/430+')').observe(f.parentNode)
+let draw=()=>{},seq=0,raf=0
+function sync(ms){draw(ms);r.value=ms;q('output').value=Math.round(ms)+' ms'}
+function tick(){sync(v.currentTime*1000);if(!v.paused)raf=requestAnimationFrame(tick)}
+v.onplay=()=>{play.textContent='暂停';cancelAnimationFrame(raf);tick()}
+v.onpause=()=>{cancelAnimationFrame(raf);play.textContent='播放'}
+function seek(ms){v.pause();ms=Math.max(0,Math.min(+r.max,ms));v.currentTime=ms/1000;sync(ms)}
+r.oninput=()=>seek(+r.value)
+q('#prev').onclick=()=>seek(v.currentTime*1000-1000/30)
+q('#next').onclick=()=>seek(v.currentTime*1000+1000/30)
+q('#speed').onchange=e=>v.playbackRate=+e.target.value
+play.onclick=()=>v.paused?v.play():v.pause()
+function choose(i){
+ const [key,title,mark,note,partial]=items[i],id=++seq
+ q('#point').onclick=()=>seek(mark);q('#point').textContent='定位关键帧 · '+mark+' ms'
+ history.replaceState(null,'','#'+(i+1))
+ pick.value=i;v.pause();draw=()=>{};sync(0);play.disabled=r.disabled=q('#point').disabled=true
+ document.querySelectorAll('aside button').forEach((b,j)=>b.classList.toggle('active',i===j))
+ q('strong').textContent=title;q('#hint').textContent=note
+ v.src='clips/'+key+'.mp4';v.onloadedmetadata=()=>r.max=Math.floor(v.duration*1000)-1
+ f.onload=async()=>{if(id!==seq||!f.contentWindow.prepare)return
+ const render=await f.contentWindow.prepare();if(id!==seq)return
+ draw=render;play.disabled=r.disabled=q('#point').disabled=false;v.playbackRate=+q('#speed').value
+ if(i===8)v.currentTime=3.12
+ sync(v.currentTime*1000);v.play().catch(()=>{})}
+ f.src='portrait.html?scene='+key+'&n='+id
+}
+items.forEach(([key,name,mark,note,partial],i)=>{
+ let b=document.createElement('button');b.innerHTML=(i+1+'').padStart(2,'0')+'　'+name+'<small>'+(partial?'待核对':'对照')+'</small>';b.onclick=()=>choose(i);q('summary').append(b)
+ pick.add(new Option(name,i))
+})
+pick.onchange=()=>choose(+pick.value)
+choose(items[+location.hash.slice(1)-1]?+location.hash.slice(1)-1:9)
+</script></html>
